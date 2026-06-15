@@ -1,0 +1,291 @@
+%-------------------------------------------------------------
+% CAU Beamer Template — Agrar- und Ernährungswissenschaftliche Fakultät
+%
+% Based on the original template by Min Basnet (CC BY 4.0)
+% Original: https://www.overleaf.com/latex/templates/cau-beamer-template
+%
+% Customized for the Faculty of Agricultural and Nutritional Sciences
+% Christian-Albrechts-Universität zu Kiel
+%
+% Usage:
+%   pdflatex main.tex
+%
+% Required files in the same directory:
+%   CAU_AEF.sty          — theme style file
+%   CAU_unilogo1.png     — banner for title slide (with faculty label)
+%   CAU_unilogo2.png     — banner for TOC slide (with faculty label)
+%   CAU_unilogo4.png     — banner for content slides (CAU logo only)
+%-------------------------------------------------------------
+
+\documentclass{beamer}
+
+%--- Encoding & fonts ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}   % switch to [ngerman] for German presentations
+
+%--- Core packages ---
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+\usepackage{graphicx,pstricks,stackengine}
+\usepackage{latexsym,xcolor,multicol,booktabs,calligra}
+\usepackage{amsmath,amssymb,BOONDOX-cal,bm}
+\usepackage{mwe}              % provides example images for the demo slides
+
+%--- Bibliography in TOC (optional) ---
+\usepackage[nottoc]{tocbibind}
+
+%-------------------------------------------------------------
+% PRESENTATION METADATA — edit these fields
+%-------------------------------------------------------------
+\title{Titel}
+\subtitle{Untertitel}
+\author{Vorname Nachname}
+\institute{Christian-Albrechts-Universität zu Kiel}
+\date{\today}               % or replace with a fixed date string
+
+%--- Title-slide banner (green, with faculty label) ---
+\titlegraphic{
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[right=-0.15cm] at (current page.150){
+      \includegraphics[width=1.2\textwidth]{CAU_unilogo1.png}
+    };
+  \end{tikzpicture}
+}
+
+%-------------------------------------------------------------
+% THEME
+%-------------------------------------------------------------
+\usepackage{CAU_AEF}
+
+%--- Helper macros used in demo slides (safe to remove) ---
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+
+%--- Custom theorem style ---
+\newtheorem{thm}{Theorem}[theorem]
+
+%-------------------------------------------------------------
+\begin{document}
+
+%--- Title slide (plain = no header/footer) ---
+\begin{frame}[plain]
+  \vspace{3em}
+  \titlepage
+\end{frame}
+
+%-------------------------------------------------------------
+% TABLE OF CONTENTS SLIDE
+% Set \showTOCtrue  to show the TOC on slide 2.
+% Set \showTOCfalse to skip it entirely.
+%-------------------------------------------------------------
+\newif\ifshowTOC
+\showTOCtrue   % <-- toggle here
+
+\ifshowTOC
+  \begin{frame}
+    \begin{tikzpicture}[overlay,remember picture]
+      \node[right=-0.15cm] at (current page.150){
+        \includegraphics[width=1.2\textwidth]{CAU_unilogo2.png}
+      };
+    \end{tikzpicture}
+    \tableofcontents[
+      sectionstyle=show,
+      subsectionstyle=show/shaded/hide,
+      subsubsectionstyle=show/shaded/hide
+    ]
+  \end{frame}
+\fi
+
+%-------------------------------------------------------------
+\section{Chapter 1}
+
+  \begin{frame}{Frame Title}
+    \begin{itemize}
+      \item Test
+    \end{itemize}
+  \end{frame}
+
+%-------------------------------------------------------------
+\section{Chapter 2}
+
+  \begin{frame}{Frame title}
+    \begin{enumerate}
+      \item Test
+    \end{enumerate}
+  \end{frame}
+
+%-------------------------------------------------------------
+\section{Chapter 3}
+
+  \begin{frame}{Items and enumeration}
+    \begin{itemize}
+      \item 1
+    \end{itemize}
+  \end{frame}
+
+  \begin{frame}{Enumeration}
+    \begin{enumerate}
+      \item 2
+    \end{enumerate}
+  \end{frame}
+
+  \subsection{Tables and Maths}
+
+  \begin{frame}{Table example}
+    \begin{itemize}
+      \item Test
+    \end{itemize}
+    \begin{table}[h]
+      \centering
+      \begin{tabular}{c|c}
+        Microsoft Word & \LaTeX{} \\
+        \hline
+        Test & 0 \\
+        Test & 1 \\
+        Test & 2 \\
+      \end{tabular}
+    \end{table}
+  \end{frame}
+
+  \begin{frame}{Math blocks}
+    \begin{exampleblock}{Inline equation}
+      \begin{equation*}
+        f(x) = ax + b
+      \end{equation*}
+    \end{exampleblock}
+
+    \begin{exampleblock}{Aligned system\footnote{\tiny Test123}}
+      \begin{align}
+        \vec{x}
+        \begin{cases}
+          1 & 2 \\
+          0 & 3 \\
+        \end{cases}
+        \label{eq:system}
+      \end{align}
+    \end{exampleblock}
+  \end{frame}
+
+  \begin{frame}{Multi-line equation}
+    \begin{exampleblock}{Multiline}
+      \begin{multline}
+        A = 1 + \\
+            2 + \\
+            3 + \\
+            4 + \\
+            5   \\
+          = 15
+      \end{multline}
+    \end{exampleblock}
+  \end{frame}
+
+  \begin{frame}{Two-column layout with figure}
+    \begin{columns}[T]
+      \begin{column}<0->{.5\textwidth}
+        \begin{figure}[thpb]
+          \centering
+          \resizebox{\linewidth}{!}{
+            \includegraphics{Black-7c99d21dddbb1ba2.png}
+          }
+          \caption{Test}
+          \label{fig:blackhole}
+        \end{figure}
+      \end{column}
+      \hfill
+      \begin{column}<0->{.5\textwidth}
+        \begin{itemize}
+          \item<1-> Test
+            \begin{itemize}
+              \item<1-> Test 2
+            \end{itemize}
+          \item<2-> Test
+            \begin{itemize}
+              \item<2-> Test 3
+            \end{itemize}
+        \end{itemize}
+      \end{column}
+    \end{columns}
+  \end{frame}
+
+  \begin{frame}[fragile]{\LaTeX{} Test}
+    \begin{exampleblock}{Four columns}
+      \centering\footnotesize
+      \begin{tabular}{llll}
+        1 & 2 & 3 & 4
+      \end{tabular}
+    \end{exampleblock}
+    \begin{exampleblock}{Three columns}
+      \centering\footnotesize
+      \begin{tabular}{lll}
+        1 & 2 & 3
+      \end{tabular}
+    \end{exampleblock}
+  \end{frame}
+
+%-------------------------------------------------------------
+\section{Chapter 4}
+
+  \begin{frame}<1->{Theorem, proof and corollary}
+    \begin{thm}
+      contents\ldots
+      \label{thm:example}
+    \end{thm}
+
+    \begin{block}{Test}<2->
+      This is a theorem.
+      \begin{equation*}
+        a^2 + b^2 = c^2
+      \end{equation*}
+    \end{block}
+
+    \begin{proof}<3->
+      \textit{Trivial.}
+    \end{proof}
+
+    \begin{corollary}<4->
+      This is a corollary.
+      \begin{equation}
+        c^2 = b^2 + a^2
+        \label{eq:corollary}
+      \end{equation}
+    \end{corollary}
+  \end{frame}
+
+  \begin{frame}{Nested lists}
+    \begin{itemize}
+      \item Test 1
+        \begin{itemize}
+          \item Test
+          \item Test
+          \item Test
+        \end{itemize}
+      \item Test
+        \begin{itemize}
+          \item 1
+          \item 2
+        \end{itemize}
+      \item 3
+    \end{itemize}
+  \end{frame}
+
+%-------------------------------------------------------------
+% OPTIONAL SLIDES — uncomment as needed
+%-------------------------------------------------------------
+
+%--- References ---
+%\section{References}
+%  \begin{frame}[allowframebreaks]{References}
+%    \bibliographystyle{unsrt}
+%    \bibliography{Bibliography.bib}
+%  \end{frame}
+
+%--- Thank-you slide ---
+%\begin{frame}[plain]
+%  \begin{center}
+%    {\Huge \emph{\textrm{Thank you!}}}
+%  \end{center}
+%\end{frame}
+
+\end{document}

@@ -1,0 +1,138 @@
+% CAU_AEF.sty — Beamer theme for Christian-Albrechts-Universität zu Kiel
+%               Agrar- und Ernährungswissenschaftliche Fakultät
+%
+% Based on the original CAU Beamer template by Min Basnet (CC BY 4.0)
+% https://www.overleaf.com/latex/templates/cau-beamer-template
+%
+% Customizations over the original:
+%   - Faculty colour changed from Mathematisch-Naturwissenschaftliche (orange)
+%     to Agrar- und Ernährungswissenschaftliche (green, RGB 56 131 46)
+%   - Banner images updated to AEF versions (CAU_unilogo1/2/4.png)
+%   - Auto-TOC between sections disabled; TOC is controlled via \ifshowTOC
+%     in main.tex (slide 2 only)
+%   - Title-page footer suppressed via [plain] frame option in main.tex
+%
+% To adapt for another CAU faculty, change the `ifg` colour below and
+% replace the banner PNG files with the correct faculty variant.
+%
+% License: Creative Commons CC BY 4.0
+%--------------------------------------------------------------------------
+
+\mode<presentation>
+
+\newif\ifbeamer@secheader
+\beamer@secheaderfalse
+
+%\DeclareOptionBeamer{secheader}{\beamer@secheadertrue}
+\ProcessOptionsBeamer
+
+%--- Outer theme: navigation dots in header, author/title footer ---
+\useoutertheme[footline=authorinstitutetitle,subsection=false]{smoothbars}
+
+%--- Footer: author | institute (left), title | page/total (right) ---
+\makeatletter
+\newcommand{\frameofframes}{/}
+\newcommand{\setframeofframes}[1]{\renewcommand{\frameofframes}{#1}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[colsep=1.5pt]{upper separation line foot}
+  \end{beamercolorbox}
+  \begin{beamercolorbox}[ht=2.5ex,dp=1.125ex,
+    leftskip=.3cm,rightskip=.3cm plus1fil]{author in head/foot}%
+    \leavevmode{\usebeamerfont{author in head/foot}\insertshortauthor}%
+    \hfill%
+    {\usebeamerfont{institute in head/foot}%
+     \usebeamercolor[fg]{institute in head/foot}\insertshortinstitute}%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[ht=2.5ex,dp=1.125ex,
+    leftskip=.3cm,rightskip=.3cm plus1fil]{title in head/foot}%
+    {\usebeamerfont{title in head/foot}\insertshorttitle}%
+    \hfill%
+    {\usebeamerfont{frame number}%
+     \usebeamercolor[fg]{frame number}%
+     \insertframenumber~\frameofframes~\inserttotalframenumber}
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[colsep=1.5pt]{lower separation line foot}
+  \end{beamercolorbox}
+}
+\makeatother
+
+%--- Inner theme ---
+\useinnertheme{circles}
+
+%--------------------------------------------------------------------------
+% COLOUR DEFINITIONS
+%   cau  — CAU corporate purple/magenta (used for footline background)
+%   ifg  — Faculty accent colour (green for AEF; change here for other faculties)
+%   mbb  — Main body/text colour (black)
+%--------------------------------------------------------------------------
+\xdefinecolor{cau}{RGB}{160, 27, 121}   % CAU corporate colour
+\xdefinecolor{ifg}{RGB}{56, 131, 46}    % AEF green (sampled from official PPTX template)
+\xdefinecolor{mbb}{RGB}{0, 0, 0}        % body text black
+
+%--- Apply colours ---
+\setbeamercolor{footline}{bg=cau}
+\setbeamercolor{frametitle}{fg=mbb, bg=}
+\setbeamercolor{title}{bg=white}
+
+%--- Frame title: render the green AEF banner above the title text ---
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \hspace*{-1.0cm}\includegraphics[width=1.0\paperwidth]{CAU_unilogo4.png}
+  \vbox{}\vskip-5ex%
+  \Large
+  \strut\insertframetitle\strut
+}
+
+%--- Misc templates ---
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{caption}[numbered]
+
+%--- Palette colours (controls navigation bar shading) ---
+\setbeamercolor{palette primary}  {use=structure, fg=black, bg=ifg}
+\setbeamercolor{palette secondary}{use=structure, fg=black, bg=structure.fg!75!black}
+\setbeamercolor{palette tertiary} {use=structure, fg=black, bg=structure.fg}
+\setbeamercolor{palette quaternary}{fg=white, bg=structure.fg!75!black}
+\setbeamercolor{titlelike}{parent=palette primary}
+
+%--- Block colours ---
+\setbeamercolor{block title}        {bg=mbb!80!white, fg=white}
+\setbeamercolor{block body}         {bg=mbb!5!white,  fg=mbb}
+\setbeamercolor*{block title example}{use={normal text,example text}, bg=white, fg=black}
+
+%--- Sidebar colours (mostly unused with smoothbars, kept for compatibility) ---
+\setbeamercolor{fine separation line}{}
+\setbeamercolor{item projected}             {fg=white}
+\setbeamercolor{palette sidebar primary}   {use=normal text, fg=normal text.fg}
+\setbeamercolor{palette sidebar quaternary}{use=structure,   fg=structure.fg}
+\setbeamercolor{palette sidebar secondary} {use=structure,   fg=structure.fg}
+\setbeamercolor{palette sidebar tertiary}  {use=normal text, fg=normal text.fg}
+\setbeamercolor{section in sidebar}        {fg=brown}
+\setbeamercolor{section in sidebar shaded} {fg=grey}
+\setbeamercolor{separation line}           {}
+\setbeamercolor{sidebar}                   {bg=ifg}
+\setbeamercolor{sidebar}                   {parent=palette primary}
+\setbeamercolor{structure}                 {fg=mbb}
+\setbeamercolor{subsection in sidebar}     {fg=brown}
+\setbeamercolor{subsection in sidebar shaded}{fg=grey}
+
+%--------------------------------------------------------------------------
+% AUTO-TOC BETWEEN SECTIONS
+%
+% Disabled by default — the TOC is shown only on slide 2, controlled by
+% \ifshowTOC in main.tex.
+%
+% To restore automatic TOC slides at the start of every section,
+% uncomment the block below:
+%
+%\AtBeginSection[]{
+%  \begin{frame}
+%    \tableofcontents[
+%      sectionstyle=show/shaded,
+%      subsectionstyle=show/shaded/hide,
+%      subsubsectionstyle=show/shaded/hide
+%    ]
+%  \end{frame}
+%}
+%--------------------------------------------------------------------------
+
+\mode<all>
